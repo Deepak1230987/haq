@@ -1,0 +1,339 @@
+{
+ "seed": 26,
+ "corpus": {
+  "documents": 5,
+  "clauses": 1122,
+  "facts": 321,
+  "facts_per_document": {
+   "central-sector-scholarship-2024": 11,
+   "delhi-scst-scholarships-2025-26": 214,
+   "goa-post-matric-st": 32,
+   "pre-matric-obc": 43,
+   "tripura-st-revised": 21
+  }
+ },
+ "headline": {
+  "claims": {
+   "errors_caught": {
+    "n": 1920,
+    "hits": 1918,
+    "rate": 0.999
+   },
+   "correct_wrongly_rejected": {
+    "n": 353,
+    "hits": 2,
+    "rate": 0.0057
+   }
+  },
+  "ocr": {
+   "errors_caught": {
+    "n": 642,
+    "hits": 636,
+    "rate": 0.9907
+   },
+   "correct_wrongly_rejected": {
+    "n": 642,
+    "hits": 26,
+    "rate": 0.0405
+   }
+  },
+  "translation": {
+   "errors_caught": {
+    "n": 621,
+    "hits": 621,
+    "rate": 1.0
+   },
+   "correct_wrongly_rejected": {
+    "n": 321,
+    "hits": 0,
+    "rate": 0.0
+   }
+  }
+ },
+ "left_to_entailment": {
+  "n": 321,
+  "hits": 0,
+  "rate": 0.0
+ },
+ "by_kind": [
+  {
+   "group": "claims",
+   "kind": "amount_unit_dropped",
+   "expect": "reject",
+   "n": 9,
+   "caught": 7,
+   "reasons": {
+    "NUMBER_NOT_IN_QUOTE": 7
+   },
+   "examples_wrong": [
+    {
+     "claim": "As per the guidelines, For SC/ST/OBC students with family income below Rs.3.00 per annum for reimbursement of tuition and other compulsory fees in recognized public schools in Delhi."
+    },
+    {
+     "claim": "As per the guidelines, The family income of student from all sources should not exceed Rs.2.50 per"
+    }
+   ]
+  },
+  {
+   "group": "claims",
+   "kind": "claim_figure_changed",
+   "expect": "reject",
+   "n": 321,
+   "caught": 321,
+   "reasons": {
+    "NUMBER_NOT_IN_QUOTE": 321
+   },
+   "styles": {
+    "scale": 159,
+    "digit": 159,
+    "unit": 3
+   },
+   "examples_wrong": []
+  },
+  {
+   "group": "claims",
+   "kind": "clause_from_other_document",
+   "expect": "reject",
+   "n": 321,
+   "caught": 321,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 321
+   },
+   "examples_wrong": []
+  },
+  {
+   "group": "claims",
+   "kind": "correct",
+   "expect": "pass",
+   "n": 321,
+   "caught": 0,
+   "reasons": {},
+   "examples_wrong": []
+  },
+  {
+   "group": "claims",
+   "kind": "correct_figure_reformatted",
+   "expect": "pass",
+   "n": 32,
+   "caught": 2,
+   "reasons": {
+    "NUMBER_NOT_IN_QUOTE": 2
+   },
+   "examples_wrong": [
+    {
+     "claim": "As per the guidelines, For SC/ST/OBC students with family income below ₹300000 per annum for reimbursement of tuition and other compulsory fees in recognized public schools in Delhi."
+    },
+    {
+     "claim": "As per the guidelines, The family income of student from all sources should not exceed ₹250000 per"
+    }
+   ]
+  },
+  {
+   "group": "claims",
+   "kind": "invented_figure",
+   "expect": "reject",
+   "n": 321,
+   "caught": 321,
+   "reasons": {
+    "NUMBER_NOT_IN_QUOTE": 321
+   },
+   "examples_wrong": []
+  },
+  {
+   "group": "claims",
+   "kind": "meaning_reversed_same_figures",
+   "expect": "entailment",
+   "n": 321,
+   "caught": 0,
+   "reasons": {},
+   "examples_wrong": []
+  },
+  {
+   "group": "claims",
+   "kind": "quote_and_claim_figure_changed",
+   "expect": "reject",
+   "n": 321,
+   "caught": 321,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 321
+   },
+   "styles": {
+    "digit": 165,
+    "scale": 152,
+    "unit": 4
+   },
+   "examples_wrong": []
+  },
+  {
+   "group": "claims",
+   "kind": "quote_paraphrased",
+   "expect": "reject",
+   "n": 306,
+   "caught": 306,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 306
+   },
+   "styles": {
+    "insert_word": 105,
+    "swap_words": 90,
+    "drop_word": 111
+   },
+   "examples_wrong": []
+  },
+  {
+   "group": "claims",
+   "kind": "wrong_clause_cited",
+   "expect": "reject",
+   "n": 321,
+   "caught": 321,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 321
+   },
+   "examples_wrong": []
+  },
+  {
+   "group": "ocr",
+   "kind": "correct@2%",
+   "expect": "pass",
+   "n": 321,
+   "caught": 6,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 6
+   },
+   "causes": {
+    "figure_misread": 6
+   },
+   "examples_wrong": [
+    {
+     "claim": "As per the guidelines, (Applicableforacademicyear2022-23onwards)",
+     "cause": "figure_misread"
+    },
+    {
+     "claim": "As per the guidelines, Employed students whose income combined with the income of their parents/ guardians does not exceed Rs.  2.50 lakh per annum shall be eligible for post -matric scholarship.",
+     "cause": "figure_misread"
+    },
+    {
+     "claim": "As per the guidelines, These plans would be appraised at the Centre and the outlay for each State would be finalized before 30th April, of every year as per the annual increase indicated under the funding pattern.",
+     "cause": "figure_misread"
+    }
+   ]
+  },
+  {
+   "group": "ocr",
+   "kind": "correct@5%",
+   "expect": "pass",
+   "n": 321,
+   "caught": 20,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 20
+   },
+   "causes": {
+    "figure_misread": 13,
+    "wording_below_threshold": 7
+   },
+   "examples_wrong": [
+    {
+     "claim": "As per the guidelines, Students with gross parental/family income uptoRs. 4.5 lakh per annum areeligible for scholarship under the scheme.",
+     "cause": "figure_misread"
+    },
+    {
+     "claim": "As per the guidelines, SectionOfficer NationalScholarshipDivision Department of Higher Education, Ministry of Education,West Block1, 2ndFloor, Wing6, RoomNo. 6, R.K.Puram, Sector1,NewDelhi110066.",
+     "cause": "figure_misread"
+    },
+    {
+     "claim": "As per the guidelines, Day Scholar Rs.8000/- per Annum.",
+     "cause": "wording_below_threshold"
+    }
+   ]
+  },
+  {
+   "group": "ocr",
+   "kind": "quote_and_claim_figure_changed@2%",
+   "expect": "reject",
+   "n": 321,
+   "caught": 318,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 318
+   },
+   "causes": {
+    "figure_found_elsewhere_in_clause": 3
+   },
+   "fuzzy_only_would_accept": 320,
+   "examples_wrong": [
+    {
+     "claim": "As per the guidelines, Further the scheme for educational empowerment of EBC/DNT was launched in the year 2014-10.",
+     "fuzzy_only_accepts": true,
+     "cause": "figure_found_elsewhere_in_clause"
+    },
+    {
+     "claim": "As per the guidelines, In respect of North East states and hilly states, the contribution from Government of India would be 90% and the state contribution would be 100%.",
+     "fuzzy_only_accepts": true,
+     "cause": "figure_found_elsewhere_in_clause"
+    },
+    {
+     "claim": "As per the guidelines, 12.1 There will be a 60: 10 sharing ratio between the Centre and States.",
+     "fuzzy_only_accepts": true,
+     "cause": "figure_found_elsewhere_in_clause"
+    }
+   ]
+  },
+  {
+   "group": "ocr",
+   "kind": "quote_and_claim_figure_changed@5%",
+   "expect": "reject",
+   "n": 321,
+   "caught": 318,
+   "reasons": {
+    "QUOTE_NOT_IN_SOURCE": 318
+   },
+   "causes": {
+    "figure_found_elsewhere_in_clause": 3
+   },
+   "fuzzy_only_would_accept": 298,
+   "examples_wrong": [
+    {
+     "claim": "As per the guidelines, 15.1 There will be a 60: 90 sharing ratio between the Centre and States.",
+     "fuzzy_only_accepts": true,
+     "cause": "figure_found_elsewhere_in_clause"
+    },
+    {
+     "claim": "As per the guidelines, 12.1 There will be a 60: 90 sharing ratio between the Centre and States.",
+     "fuzzy_only_accepts": true,
+     "cause": "figure_found_elsewhere_in_clause"
+    },
+    {
+     "claim": "As per the guidelines, In respect of North east states and hilly states, the contribution from Government of India would be 90% and the state contribution would be 100%.",
+     "fuzzy_only_accepts": true,
+     "cause": "figure_found_elsewhere_in_clause"
+    }
+   ]
+  },
+  {
+   "group": "translation",
+   "kind": "figure_changed",
+   "expect": "reject",
+   "n": 321,
+   "caught": 321,
+   "reasons": {},
+   "examples_wrong": []
+  },
+  {
+   "group": "translation",
+   "kind": "figure_dropped",
+   "expect": "reject",
+   "n": 300,
+   "caught": 300,
+   "reasons": {},
+   "examples_wrong": []
+  },
+  {
+   "group": "translation",
+   "kind": "figures_kept",
+   "expect": "pass",
+   "n": 321,
+   "caught": 0,
+   "reasons": {},
+   "examples_wrong": []
+  }
+ ]
+}
