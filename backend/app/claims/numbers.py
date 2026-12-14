@@ -55,8 +55,10 @@ _MONTH_DAY_YEAR = re.compile(rf"(?<![^\W\d_])({_MONTH_NAME})\s+(\d{{1,2}})(?:st|
 _NUMERIC_DATE = re.compile(r"(?<![\d./-])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?![\d/-])")
 _PERCENTAGE = re.compile(rf"(?<![\d.,])({_NUMBER})\s*(?:{_PERCENT})")
 _WORD_AMOUNT = re.compile(rf"({_alternatives(_FRACTION_WORDS)})\s+({_MULTIPLIER})")
+# The guard against starting mid-number applies only without a currency mark, because "Rs.2.50 lakh"
+# puts a full stop right before the figure, and reading it as Rs. 2.50 is 100,000 times too small.
 _AMOUNT = re.compile(
-    rf"(?:(?:{_CURRENCY_BEFORE})\s*)?(?<![\d.,])({_NUMBER})\s*({_MULTIPLIER})(?:\s*(?:{_CURRENCY_AFTER}))?"
+    rf"(?:(?:{_CURRENCY_BEFORE})\s*|(?<![\d.,]))({_NUMBER})\s*({_MULTIPLIER})(?:\s*(?:{_CURRENCY_AFTER}))?"
 )
 _CURRENCY_FIRST = re.compile(rf"(?:{_CURRENCY_BEFORE})\s*({_NUMBER})")
 _CURRENCY_LAST = re.compile(rf"(?<![\d.,])({_NUMBER})\s*(?:{_CURRENCY_AFTER})")

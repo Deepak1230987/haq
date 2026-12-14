@@ -16,13 +16,13 @@
   "claims": {
    "errors_caught": {
     "n": 1920,
-    "hits": 1918,
-    "rate": 0.999
+    "hits": 1920,
+    "rate": 1.0
    },
    "correct_wrongly_rejected": {
     "n": 353,
-    "hits": 2,
-    "rate": 0.0057
+    "hits": 0,
+    "rate": 0.0
    }
   },
   "ocr": {
@@ -61,18 +61,11 @@
    "kind": "amount_unit_dropped",
    "expect": "reject",
    "n": 9,
-   "caught": 7,
+   "caught": 9,
    "reasons": {
-    "NUMBER_NOT_IN_QUOTE": 7
+    "NUMBER_NOT_IN_QUOTE": 9
    },
-   "examples_wrong": [
-    {
-     "claim": "As per the guidelines, For SC/ST/OBC students with family income below Rs.3.00 per annum for reimbursement of tuition and other compulsory fees in recognized public schools in Delhi."
-    },
-    {
-     "claim": "As per the guidelines, The family income of student from all sources should not exceed Rs.2.50 per"
-    }
-   ]
+   "examples_wrong": []
   },
   {
    "group": "claims",
@@ -84,9 +77,9 @@
     "NUMBER_NOT_IN_QUOTE": 321
    },
    "styles": {
-    "scale": 159,
+    "scale": 158,
     "digit": 159,
-    "unit": 3
+    "unit": 4
    },
    "examples_wrong": []
   },
@@ -115,18 +108,9 @@
    "kind": "correct_figure_reformatted",
    "expect": "pass",
    "n": 32,
-   "caught": 2,
-   "reasons": {
-    "NUMBER_NOT_IN_QUOTE": 2
-   },
-   "examples_wrong": [
-    {
-     "claim": "As per the guidelines, For SC/ST/OBC students with family income below ₹300000 per annum for reimbursement of tuition and other compulsory fees in recognized public schools in Delhi."
-    },
-    {
-     "claim": "As per the guidelines, The family income of student from all sources should not exceed ₹250000 per"
-    }
-   ]
+   "caught": 0,
+   "reasons": {},
+   "examples_wrong": []
   },
   {
    "group": "claims",

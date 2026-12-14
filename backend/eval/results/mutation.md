@@ -4,7 +4,7 @@
 
 | Check | Injected errors caught | Correct items wrongly rejected |
 |---|---|---|
-| Citation and figure checks | 1,918 / 1,920 (99.90%) | 2 / 353 (0.57%) |
+| Citation and figure checks | 1,920 / 1,920 (100.00%) | 0 / 353 (0.00%) |
 | Same, on OCR-noised clauses | 636 / 642 (99.07%) | 26 / 642 (4.05%) |
 | Translation number guard | 621 / 621 (100.00%) | 0 / 321 (0.00%) |
 
@@ -12,11 +12,11 @@ Meaning reversed with the same figures: code checks flagged 0 / 321 (0.00%). The
 
 | Group | Kind | Expected | n | Flagged | Reasons |
 |---|---|---|---|---|---|
-| claims | amount_unit_dropped | reject | 9 | 7 | NUMBER_NOT_IN_QUOTE 7 |
+| claims | amount_unit_dropped | reject | 9 | 9 | NUMBER_NOT_IN_QUOTE 9 |
 | claims | claim_figure_changed | reject | 321 | 321 | NUMBER_NOT_IN_QUOTE 321 |
 | claims | clause_from_other_document | reject | 321 | 321 | QUOTE_NOT_IN_SOURCE 321 |
 | claims | correct | pass | 321 | 0 |  |
-| claims | correct_figure_reformatted | pass | 32 | 2 | NUMBER_NOT_IN_QUOTE 2 |
+| claims | correct_figure_reformatted | pass | 32 | 0 |  |
 | claims | invented_figure | reject | 321 | 321 | NUMBER_NOT_IN_QUOTE 321 |
 | claims | meaning_reversed_same_figures | entailment | 321 | 0 |  |
 | claims | quote_and_claim_figure_changed | reject | 321 | 321 | QUOTE_NOT_IN_SOURCE 321 |
