@@ -53,6 +53,18 @@ def test_parse_does_not_also_count_the_parts_of_a_date_or_amount():
     assert parse("2.5 लाख") == {"INR:250000"}
 
 
+@pytest.mark.parametrize(
+    "text", ["Rs.2.50 lakh", "Rs. 2.50 lakh", "Rs.2.5lakh", "₹2.5 lakh", "INR 2.5 lakh", "रु.2.5 लाख"]
+)
+def test_amount_with_a_unit_reads_the_same_with_or_without_a_space_after_the_currency(text):
+    # Found by eval/mutation.py: "Rs.2.50 lakh" was read as Rs. 2.50, so "Rs. 2.50" passed as its quote.
+    assert parse(text) == {"INR:250000"}
+
+
+def test_a_full_stop_still_does_not_start_an_amount_mid_number():
+    assert "INR:50000" not in parse("Section 4.0.5 lakh")
+
+
 def test_parse_finds_several_values():
     assert parse("The rate rises from 262% to 269% from 01 जुलाई, 2026.") == {
         "PCT:262",

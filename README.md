@@ -84,6 +84,8 @@ Measured through the live API on 3 real government PDFs. This is a small sample.
 | Time to first audio after answers | 40 to 65 s |
 | Time to rights card | 36 to 83 s. The 24-page PDF missed the 60 s target |
 
+**Fault injection.** 321 correct claims were built from 1,122 clauses of 5 government PDFs, and each was then broken in labelled ways: a changed or invented figure, a dropped "lakh", a paraphrased quote, a wrong clause. The checks caught 1,920 of 1,920 injected errors and rejected 0 of 353 correct claims. The translation number guard caught 621 of 621 changed or dropped figures. On OCR-noised text, they caught 99.1% of errors and wrongly rejected 4.0% of correct quotes. This found a parser bug, now fixed: "Rs.2.50 lakh" was read as Rs. 2.50. The method, limits and a one-command rerun are in [backend/eval](backend/eval/README.md).
+
 **Known problems, not yet fixed:**
 
 - 2 of 3 eligibility verdicts wrongly said "doesn't meet", because a rule for one group or scheme was applied to everyone.
